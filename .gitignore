@@ -2,3 +2,4 @@ docs/
 .claude/agent-memory-local/
 .env
 node_modules/
+dist/
