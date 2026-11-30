@@ -57,7 +57,7 @@ function parseCli(argv) {
   return { days: parseDays(values.days) };
 }
 
-function fetchErrorMessage(err) {
+export function fetchErrorMessage(err) {
   switch (err.code) {
     case 'NETWORK':
       return `錯誤：無法連線到 CISA KEV（${err.message}）`;
