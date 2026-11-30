@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEV 漏洞摘要</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>最近新增的已知遭利用漏洞</h1>
+    <p class="meta" id="meta" hidden>
+      <span id="generated-at"></span>
+      <span>資料來源：<a id="source-link" rel="noopener">CISA KEV</a></span>
+    </p>
+    <div class="tools" id="tools" hidden>
+      <label for="search">搜尋 CVE 編號、廠商、產品</label>
+      <input id="search" type="search" autocomplete="off" placeholder="例如 microsoft">
+      <p class="count" id="count" role="status"></p>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <ul class="list" id="list"></ul>
+  </main>
+  <!-- file:// 下 Chrome / Safari 會擋掉 module script，app.mjs 不會執行，所以失敗提示要由這段 classic script 先顯示 -->
+  <script>
+    if (location.protocol === 'file:') {
+      var notice = document.getElementById('notice');
+      notice.textContent = '無法讀取漏洞資料，請確認已執行產生指令，並透過本機伺服器開啟。';
+      notice.hidden = false;
+    }
+  </script>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
